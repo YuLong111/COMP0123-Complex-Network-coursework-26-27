@@ -8,6 +8,5 @@ __pycache__/
 .DS_Store
 Thumbs.db
 /output_plot/
-/football_transfers_six_seasons.csv
 /output_data/
 /output_tables/
