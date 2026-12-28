@@ -1,0 +1,7 @@
+# Python 3.12. Network statistics and simulations use the standard library.
+# Vector figures (build.py and plot_network.py)
+reportlab==4.4.9
+# Network layouts and PNG previews (plot_network.py)
+numpy==2.3.5
+pypdfium2==5.13.0
+Pillow==13.0.0
