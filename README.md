@@ -1,36 +1,21 @@
 # Football transfer networks
 
-Reproduce the six-season analysis, randomisation checks and figures with Python 3.12.
-Place the original football_transfers_six_seasons.csv in the repository root
-or its parent. The repository copy takes priority. The CSV and generated
-outputs are ignored by Git. Preserve row order to reproduce seeded simulations.
+Reproduce the six-season analysis, randomisation checks and figures with Python 3.12. Place the original football_transfers_six_seasons.csv in the repository root or its parent. The repository copy takes priority. The CSV and generated outputs are ignored by Git. Preserve row order to reproduce seeded simulations.
 
-## Run from the repository root in PowerShell
+## Data sources
 
-~~~powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe src\run_all.py
-~~~
+The dataset contains 33,422 player movements across 31 professional football leagues, 26 football systems and four confederations over six selected seasons between 2017/18 and 2023/24.
 
-## Individual steps
+The data were compiled from two sources:
 
-- src/analysis.py reads the movement CSV and writes output_data/analysis_results.json.
-  Four chains per season generate 1,000 retained draws per season. The optional
-  --quick flag skips randomisation and writes quick.json separately.
-- src/build.py reads the full JSON. Run it alone after changing plot styling.
-  It produces profile.csv, checks.csv, periods.csv and routes.csv in output_data,
-  four LaTeX files in output_tables and four Results PDFs in output_plot.
-  Table captions and layouts come from templates/tables.
-- src/plot_network.py generates the grouped background figure and an alternative
-  unconstrained layout as PDF and PNG files. The grouped layout imposes
-  confederation separation. In 2020/21 the sample contains 550 clubs,
-  4,441 directed links and 5,154 movements.
+- Cumetti, T. Football Transfers Dataset (2005–2024). Zenodo. https://doi.org/10.5281/zenodo.17921143
+Contributions from 24 leagues (26,175 movements).
 
-## Overleaf
+- Transfermarkt. Seasonal transfer tables. Supplementary records from seven leagues (7,247 movements). Individual source URLs are recorded in the source_url column of the dataset.
 
-Copy degree.pdf, mixing.pdf, modularity.pdf, randomisation.pdf and
-network-2020-21-grouped.pdf from output_plot into figures/.
-Copy all four output_tables/*.tex files into tables/. The report loads
-tables/profile_table and tables/checks_table, which include the generated rows.
-The randomisation caption should describe vermilion dots and charcoal bars.
+The original records were filtered, combined and processed to construct seasonal directed, weighted
+football transfer networks. Duplicate movements were removed and clubs were assigned to football
+systems and confederations.
+
+The record_source and source_url columns identify the provenance of each movement.
+
